@@ -577,3 +577,6 @@ img[src*="m_o_pl6"],img[src*="m_o_pl4"],img[src*="m_o_chless"],img[src*="m_o_ch6
 .rdet dd{margin:0}
 .rdet ul{margin:0;padding-left:14px}
 .rdet li{margin:0 0 2px}
+
+/* 피그마와 맞춤: Awards 제목은 Pretendard */
+.stitle.pt{font-family:"Pretendard Web","Pretendard Variable",Pretendard,sans-serif}
