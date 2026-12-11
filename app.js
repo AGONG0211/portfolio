@@ -40,7 +40,7 @@ function home() {
 <p>사용자가 불편해하거나 필요로 하는 것에서 출발해 서비스를 기획하고 디자인합니다. 시간 배분 앱 완주, 관심으로 나를 이해하는 ORBIT, 휠체어 사용자의 이동을 돕는 ONVIA를 만들었습니다. 리서치와 UT로 방향을 정하고, 캐릭터·3D·생성형 AI로 비주얼을 만들며, 필요하면 바이브코딩으로 직접 구현해 검증합니다. 완주는 팀과 함께 iOS에 출시했습니다.</p>
 <p>일본 학생들과의 워크숍, 다른 학교와의 협업 전시, 직접 꾸린 창업 동아리까지 낯선 팀과 처음 해 보는 일에도 먼저 손을 들어 왔습니다. 모르는 건 배워서 하고, 맡은 일은 끝까지 해냅니다.</p></div>
 <div class="kw">${[["리서치 · UT", "p-wanju"], ["서비스 기획", "p-orbit"], ["UX/UI 디자인", "work-uxui"], ["캐릭터 · 3D", "work-character"], ["AI 비주얼 · 바이브코딩", "work-ai"]].map(([t, h]) => `<a class="chip" href="#${h}">${t}</a>`).join("")}</div>
-<div class="hlt"><div><b>iOS 출시</b><span>WANJU · 직접 제안한 팀 프로젝트</span></div><div><b>SILVER AWARD</b><span>Global Design Workshop 2025</span></div><div><b>Web MVP</b><span>ORBIT 졸업전시 · 1인 구현</span></div></div>
+<div class="hlt"><div><b>iOS · Android 출시</b><span>WANJU · 직접 제안한 팀 프로젝트</span></div><div><b>SILVER AWARD</b><span>Global Design Workshop 2025</span></div><div><b>Web MVP</b><span>ORBIT 졸업전시 · 1인 구현</span></div></div>
 <a class="btn" href="#resume">이력서 보기 →</a></div></div></div></section>
 
 <section id="work"><div class="wrap">
@@ -212,15 +212,15 @@ function toggleMore(force) {
 /* ---------- RESUME ---------- */
 function resume() {
   setVars(P.orbit); const R = window.RESUME;
-  const rows = rs => rs.map(([d, t, s, tags, badge, link]) => `<div class="rrow" data-r><span class="dt">${esc(d)}</span><div><h3>${esc(t)}${badge ? `<span class="bd">${esc(badge)}</span>` : ""}${link ? `<a href="#p-${link}">작업 보기 →</a>` : ""}</h3>${s ? `<p>${esc(s)}</p>` : ""}${tags ? `<div class="chips">${tags.map(x => `<span class="chip">${esc(x)}</span>`).join("")}</div>` : ""}</div></div>`).join("");
+  const rows = rs => rs.map(([d, t, s, tags, badge, link, det]) => `<div class="rrow" data-r><span class="dt">${esc(d)}</span><div><h3>${esc(t)}${badge ? `<span class="bd">${esc(badge)}</span>` : ""}${link ? `<a href="#p-${link}">작업 보기 →</a>` : ""}</h3>${s ? `<p>${esc(s)}</p>` : ""}${det ? `<dl class="rdet">${det.map(([k, v]) => `<div><dt>${esc(k)}</dt><dd>${Array.isArray(v) ? `<ul>${v.map(x => `<li>${esc(x)}</li>`).join("")}</ul>` : esc(v)}</dd></div>`).join("")}</dl>` : ""}${tags ? `<div class="chips">${tags.map(x => `<span class="chip">${esc(x)}</span>`).join("")}</div>` : ""}</div></div>`).join("");
   const sec = (en, ko, inner, n) => `<section class="rsec" id="r-${en.toLowerCase()}"><div class="rh"><h2>${esc(en)}<span>${esc(ko)}</span></h2>${n != null ? `<span>${String(n).padStart(2, "0")}</span>` : ""}</div>${inner}</section>`;
   app.innerHTML = nav("resume") + `<main class="dpage rpage"><div class="wrap dbody"><div class="side"><span class="lbl">RESUME</span><h1>양세연<small>Yang Seyeon</small></h1>
-<b>UX/UI · Character Designer</b><p class="one" style="font-weight:400;color:var(--body);font-size:14px">서비스 기획과 UX/UI 디자인을 하고, 생성형 AI와 바이브코딩으로 직접 구현까지 합니다. 처음 해 보는 일도 배우면서 끝까지 해냅니다.</p>
+<b>UX/UI · Character Designer</b><p class="one" style="font-weight:400;color:var(--body);font-size:14px">사용자를 이해하고, 아이디어를 실제 경험으로 만드는 디자이너입니다. 사용자 리서치로 실제 불편을 확인한 뒤 설계하고, 직접 제안한 앱의 스토어 출시와 AI 바이브코딩 웹 MVP 구현까지 '실제로 쓰이는 결과물'로 끝까지 완성해 왔습니다.</p>
 <dl>${S.emails.map(m => `<div><dt>Email</dt><dd>${m}</dd></div>`).join("")}${S.phone ? `<div><dt>Phone</dt><dd>${S.phone}</dd></div>` : ""}<div><dt>School</dt><dd>국민대학교 AI디자인학과 · 2027.02 졸업 예정</dd></div></dl>
 <div style="display:flex;gap:8px;flex-wrap:wrap"><button class="btn" data-todo="PDF 파일을 연결하면 바로 내려받을 수 있어요">PDF 다운로드 ↓</button><a class="btn ghost" href="#work">작업 보기 →</a></div>
 <nav class="toc">${[...R.sections.map(s => s[0]), "Skills", "Certificates"].map(s => `<a href="#" data-j="r-${s.toLowerCase()}">${s}</a>`).join("")}</nav></div>
 <div class="content" style="gap:72px">${R.sections.map(([en, ko, rs]) => sec(en, ko, rows(rs), rs.length)).join("")}
-${sec("Skills", "툴킷", `<div class="skills" data-r>${R.skills.map(([k, items]) => `<div><small>${esc(k)}</small>${items.map(x => `<b>${esc(x)}</b>`).join("")}</div>`).join("")}</div>`)}
+${sec("Skills", "직무 역량 · 툴킷", `<div class="skills" data-r>${R.abilities.map(([k, items]) => `<div><small>${esc(k)}</small>${items.map(x => `<b>${esc(x)}</b>`).join("")}</div>`).join("")}</div><div class="skills" data-r style="margin-top:14px">${R.skills.map(([k, items]) => `<div><small>${esc(k)}</small>${items.map(x => `<b>${esc(x)}</b>`).join("")}</div>`).join("")}</div>`)}
 ${sec("Certificates", "자격 · 어학", rows(R.certs), R.certs.length)}
 <div class="rcta" data-r><div><b>함께 만들 세계가 있다면, 편하게 연락 주세요.</b><span>${[...S.emails, S.phone].filter(Boolean).join(" · ")}</span></div><button class="btn ghost" data-copy="${S.emails[0]}">이메일 복사</button></div></div></div></main>` + contact();
   const ob = new IntersectionObserver(es => es.forEach(e => { if (e.isIntersecting) $$(".toc a").forEach(a => a.classList.toggle("on", a.dataset.j === e.target.id)); }), { rootMargin: "-40% 0px -55% 0px" });

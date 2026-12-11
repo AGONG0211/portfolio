@@ -569,3 +569,11 @@ img[src*="m_o_pl6"],img[src*="m_o_pl4"],img[src*="m_o_chless"],img[src*="m_o_ch6
 .rins div b,.rins div p{color:var(--ink)}
 .split.one{grid-template-columns:minmax(0,300fr) minmax(0,540fr)}
 @media (max-width:980px){.split.one{grid-template-columns:minmax(0,1fr)}}
+
+/* 이력서 프로젝트 상세 */
+.rdet{display:flex;flex-direction:column;gap:6px;margin:10px 0 12px;font-size:13.5px;line-height:1.65;color:var(--body)}
+.rdet>div{display:grid;grid-template-columns:40px 1fr;gap:10px}
+.rdet dt{font-weight:700;color:var(--ink,#111)}
+.rdet dd{margin:0}
+.rdet ul{margin:0;padding-left:14px}
+.rdet li{margin:0 0 2px}
