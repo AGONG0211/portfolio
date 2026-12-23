@@ -7,7 +7,7 @@
 window.SITE = {
   name: "Yang Seyeon",
   nameKo: "양세연",
-  emails: ["didtpdus0211@naver.com"],
+  emails: ["sy.yang0211@gmail.com"],
   phone: "010.5590.6373",
   orbitUrl: "https://orbit.didtpdus211.chatgpt.site/",
   FEATURED: ["orbit", "wanju", "groo"],
