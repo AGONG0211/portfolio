@@ -62,17 +62,17 @@ function home() {
 }
 function featCard(id) {
   const p = P[id], c = p.card;
-  const vis = `<img class="fimg" src="${IMG("fv_" + id)}" alt="${esc(p.title)}">`;
+  const vis = `<img class="fimg" src="${IMG("fv_" + id + (p.imgv || ""))}" alt="${esc(p.title)}">`;
   return `<article class="fcard" data-go="${id}" data-r style="--c1:${p.cardBg};--fb:${p.featBg || p.tint}" data-cursor="View">
 <div class="fvis">${vis}</div>
 <div class="finfo"><h3>${esc(p.title)}</h3><p class="one">${esc(c.featOne || p.one)}</p><p class="d">${esc(c.desc)}</p>${tagrow(c.chips || c.tags)}
 <span class="date">${esc(c.featDate || p.period)}</span>
-<div class="acts"><span class="btn">자세히 보기 →</span>${id === "orbit" ? `<a class="btn ghost" href="${S.orbitUrl}" target="_blank" rel="noopener" data-stop>직접 체험하기 ↗</a>` : ""}${c.store ? `<a class="btn ghost" href="#" data-todo="App Store 링크 준비 중">App Store ↗</a>` : ""}</div></div></article>`;
+<div class="acts"><span class="btn">자세히 보기 →</span>${id === "orbit" ? `<a class="btn ghost" href="${S.orbitUrl}" target="_blank" rel="noopener" data-stop>직접 체험하기 ↗</a>` : ""}${c.store ? `<a class="btn ghost" href="${esc(c.store)}" target="_blank" rel="noopener" data-stop>App Store ↗</a>` : ""}</div></div></article>`;
 }
 function card(id) {
   const p = P[id], c = p.card;
   return `<article class="card" data-go="${id}" data-cats="${p.cats.join(" ")}" style="--c1:${p.tint}" data-cursor="View" data-r>
-<div class="th"><img src="${IMG("th_" + id)}" alt="${esc(p.title)}" loading="lazy"><span class="go" aria-hidden="true">→</span></div>
+<div class="th"><img src="${IMG("th_" + id + (p.imgv || ""))}" alt="${esc(p.title)}" loading="lazy"><span class="go" aria-hidden="true">→</span></div>
 <div class="info"><h4>${esc(p.title)}</h4><p>${esc(c.allDesc || c.desc)}</p>${c.role ? `<p class="role">${esc(c.role)}</p>` : ""}${tagrow(c.tags || c.chips)}</div></article>`;
 }
 const contact = () => `<section class="contact" id="contact"><div class="wrap"><h2 data-r><span>무엇이든 배우고,</span><br><span>끝까지 해내겠습니다.</span></h2>
@@ -204,7 +204,7 @@ function detail(id) {
   S2.push(["Result & Insight", `${head("RESULT & INSIGHT", "결과와 배운 점")}<div class="stk s14"><div class="rnum" data-r style="--n:${p.res.nums.length}">${p.res.nums.map(([v, l, s]) => `<div><b>${esc(v)}</b><span>${esc(l)}</span><small>${esc(s)}</small></div>`).join("")}</div><div class="rnum rins" data-r style="--n:${p.res.ins.length}">${p.res.ins.map(([k, t]) => `<div><small>${esc(k)}</small><b>${esc(t)}</b></div>`).join("")}</div></div>`]);
   const idx = allOrder.indexOf(id), nid = allOrder[(idx + 1) % allOrder.length], np = P[nid];
   app.innerHTML = nav("work") + `<main class="dpage"><div class="wrap dbody">${side(p)}<div class="content">${S2.map(([t, h], i) => `<section class="dsec" id="s-${i}" data-t="${esc(t)}">${h}</section>`).join("")}${p.more ? doc(p) : ""}</div></div>${toc()}</main>
-<section class="next" data-go="${nid}" data-cursor="Next" style="--tint:${np.tint}"><div class="wrap"><div><span class="lbl" style="color:var(--sub);font-size:13px">NEXT PROJECT</span><h3>${esc(np.title)} →</h3></div><img src="${IMG("th_" + nid)}" alt=""></div></section>
+<section class="next" data-go="${nid}" data-cursor="Next" style="--tint:${np.tint}"><div class="wrap"><div><span class="lbl" style="color:var(--sub);font-size:13px">NEXT PROJECT</span><h3>${esc(np.title)} →</h3></div><img src="${IMG("th_" + nid + (np.imgv || ""))}" alt=""></div></section>
 <footer class="dfoot"><div class="wrap"><span>© 2026 Yang Seyeon</span><button data-top>Top ↑</button></div></footer>`;
   const more = $("#ux");
   if (more) $("button", more).onclick = () => toggleMore();

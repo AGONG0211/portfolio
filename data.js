@@ -85,7 +85,7 @@ P.wanju = {
   tags: ["UX/UI", "Character", "AI"],
   card: { kicker: "02 — TEAM · 출시", desc: "직접 제안하고 팀을 꾸려 iOS·Android 출시까지. 캐릭터를 함께 만들고, 애니메이션은 앱에서 화질이 깨지지 않도록 WebP로 변환해 전달했어요.", chips: ["디자인 50%", "캐릭터·BX", "iOS · Android 출시"], thumb: "wanju_home", phones: ["wanju_home", "wanju_ps", "wanju_timer"] },
   meta: [["대상", "할 일은 많은데 무엇부터 할지 정하기 어려운 10~30대"], ["플랫폼", "iOS · Android 앱"], ["역할", "창업동아리 대표 · 서비스 기획 · UX/UI · BX(로고·캐릭터) · 디자인 시스템"], ["기여도", "디자인 50% · 기획 33%"], ["기간", "2026.03 — 2026.08"], ["팀", "기획 1 · 프로덕트 디자인 2 · 개발 1"]],
-  cta: { t: "App Store에서 보기 ↗", href: "#" },
+  cta: { t: "App Store에서 보기 ↗", href: "https://apps.apple.com/kr/app/%EC%99%84%EC%A3%BC/id6813659921" },
   ov: { h: "무엇부터, 얼마나 할지\n*앱이 먼저 정해주는* 일정 관리", b: "할 일이 많을수록 무엇부터 시작할지 정하지 못해 실행을 미루는 문제에서 출발했어요.\n완주는 지금 가장 시급한 일을 알려주고, 쓸 수 있는 시간을 할 일에 맞게 나눠 바로 시작하게 도와요.",
     cover: { kind: "phones", keys: ["wanju_home", "wanju_ps", "wanju_timer"], bg: ["#D6F7B0", "#8BEB32"] }, steps: [["할 일 등록", "마감 · 중요도 · 분량 입력"], ["가용 시간 찾기", "오늘 비어 있는 시간 확인"], ["시간 배분", "과업별 투자 비율 제안"], ["캐릭터 타이머", "홈에서 바로 실행 · 회고"]], hl: 2 },
   bg: { h: "할 일이 많을수록,\n*무엇부터 할지* 정하지 못한다", b: "주변의 Z세대는 수업·과제·아르바이트·사이드 프로젝트를 동시에 하고 있었어요. 계획 앱은 많지만, '무엇부터, 얼마나'는 여전히 사용자가 판단해야 했어요.",
@@ -530,7 +530,7 @@ P.wanju.card.featOne = "제한된 시간을 할 일에 맞게 배분해 계획�
   aw.splice(2, 0, ["tokens", "간격 토큰", [4, 8, 16, 24]]);
 }
 { const t = P.wanju.more.secs.find(s => s.t === "Character & BX").blocks.find(b => b[0] === "table"); t[2].forEach(r => { if (r[0] === "변환") r[0] = "변환 · 최적화"; }); }
-P.wanju.card.featDate = "2026 · iOS · Android 출시"; P.wanju.card.store = true;
+P.wanju.card.featDate = "2026 · iOS · Android 출시"; P.wanju.card.store = "https://apps.apple.com/kr/app/%EC%99%84%EC%A3%BC/id6813659921"; P.wanju.imgv = "2";
 P.timi.bg.b = "캘린더 앱은 이미 많은 사람의 일상 도구가 되었지만, 일정 관리 과정 자체는 여전히 번거롭고 비효율적으로 인식되고 있어요. 서비스가 많아진 것과 만족도는 비례하지 않았어요.";
 P.timi.sol.items[0].strip = [["timi_home", "학생 · 오늘 할 일 중심"], ["timi_home2", "직장인 · 프로젝트 중심"], ["timi_home1", "가정주부 · 할 일 중심"]];
 
