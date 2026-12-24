@@ -543,7 +543,7 @@ P.timi.sol.items[0].strip = [["timi_home", "학생 · 오늘 할 일 중심"], [
   const W = P.wanju.sol.items;
   W[0].main = m("wanju_home");
   W[1].panels = [W[1].panels.find(p => p.t === "일정에 배분"), W[1].panels.find(p => p.t === "과업 등록")];
-  W[1].panels[0].keys = [m("wanju_alloc")]; W[1].panels[1].keys = [m("wanju_task")];
+  W[1].panels[0].keys = [m("wanju_alloc")]; W[1].panels[1].keys = [m("wanju_task2")];
   W[2].left[0].key = m("wanju_timer"); W[2].left[1].key = m("wanju_t2");
   P.groo.sol.items[0].main = m("groo_home"); P.groo.sol.items[1].main = m("groo_village");
   const V = P.onvia.sol.items; V[0].panels[0].keys = [m("onvia_search")]; V[0].panels[1].keys = [m("onvia_home")]; V[1].main = m("onvia_map");
@@ -563,3 +563,51 @@ P.orbit.sol.items[1].sw = 384; P.timi.sol.items[0].sw = 300;
 P.groo.sol.items[0].notes[0][2] = "m_groo_chips"; P.groo.sol.items[0].notes[2][2] = "m_groo_levels"; P.groo.sol.items[0].notes[2][3] = 319;
 delete P.groo.sol.items[1].flip;
 ["orbit", "wanju", "groo"].forEach(k => P[k].cw.h = P[k].cw.h.replace(/\*/g, ""));
+
+/* ---------- 상세 페이지 이야기 순서: 결과 한 장 → 문제 → 근거 → 판단 → 솔루션 → 과정 → 배운 점 ---------- */
+(function (P) {
+  const ev = (id, list) => list.forEach((e, i) => { if (e) P[id].sol.items[i].ev = e; });
+  P.orbit.story = {
+    intro: "사진에 쌓인 관심의 흔적을 AI로 분석해, 관심의 패턴과 그 이유를 근거와 함께 보여줘요.\n결과를 대화로 확인하고 고치는 흐름까지 설계했고, 아래 세 기능은 직접 구현했어요.",
+    sheet: { bg: "sheet_orbit", phone: { src: "media/orbit_demo.mp4", poster: "ps_demo", label: "ORBIT 시연 영상" }, full: ["소개 영상 2:07", "media/orbit.mp4"],
+      facts: [["내 역할", "기획, UX/UI, 캐릭터, 웹 구현 100%"], ["직접 구현한 기능", "캐릭터 생성, 관심 행성, 관심 추천"], ["결과", "졸업전시에서 관람객 체험, 우수상"]] },
+    cwAfter: 0,
+    after: [{ nav: "How It Works & UT", secs: ["AI Logic", "Usability Test"] }, { nav: "Build", secs: ["AI Workflow"] }],
+    more: { sub: "정보 구조 · 비주얼 로직", intro: "본문에서 다 담지 못한 정보 구조와, 데이터를 행성과 오르비로 바꾸는 비주얼 규칙을 정리했어요." }
+  };
+  ev("orbit", [
+    { why: "88.2%가 자신의 행동 방식을 알고 싶어 했어요 (설문 93명)", so: "사진에서 반복되는 관심을 찾아 행성과 캐릭터로 보여줘요", st: "직접 구현" },
+    { why: "“너무 형식적으로 단정 짓는 게 아쉬워요” (인터뷰)", so: "결과를 가설로 보여주고, 대화로 확인하고 고치게 설계했어요", st: "설계안" },
+    { why: "“나를 아는 것에만 그쳐서 아쉬워요” (인터뷰)", so: "발견한 관심에 맞는 영상을 추천해요. 경험 피드백은 설계안이에요", st: "직접 구현" },
+    { why: "“감정 변화나 최근 상황이 결과에 반영되지 않았어요” (인터뷰)", so: "관심이 달라진 과정을 돌아보게 설계했어요", st: "설계안" }
+  ]);
+  P.orbit.sol.items[0].demo = { v: [["media/orbit_character.mp4", "ps_character", "캐릭터 생성"], ["media/orbit_planet.mp4", "ps_planet", "관심 행성"]], t: "사진 12장이\n오르비가 돼요", d: "반복되는 장면을 찾아 관심으로 묶고, 그 관심을 닮은 색과 소품으로 오르비를 만들어요. 행성을 누르면 근거가 된 내 사진이 나와요." };
+  P.orbit.sol.items[2].demo = { v: [["media/orbit_recommend.mp4", "ps_recommend", "관심 추천"]], t: "발견한 관심이\n다음 볼거리로", d: "한상차림, 해산물처럼 내 사진에서 나온 관심별로 영상을 찾아 보여줘요." };
+
+  P.wanju.story = {
+    sheet: { bg: "sheet_wanju", facts: [["내 역할", "서비스 제안, 팀 대표, 기획, UX/UI, 캐릭터"], ["팀", "기획 1, 디자인 2, 개발 2"], ["결과", "App Store, Google Play 출시"]] },
+    cwAfter: 3,
+    after: [{ nav: "Usability Test", secs: ["Usability Test"] },
+      { nav: "Before & After", lbl: "BEFORE & AFTER", h: "5명 모두 그림으로 본 카드를,\n*바로 누를 수 있게*", ba: [["wanju_home", "이전", "그래픽처럼 보이는 카드. 색으로만 급한 정도를 표현했어요"], ["m_wanju_home", "개선", "과업, D-day, 시간, 캐릭터, 시작 버튼을 카드 하나로 묶었어요"]] },
+      { nav: "Collaboration", secs: ["Collaboration"] }],
+    more: { sub: "캐릭터 제작 파이프라인", intro: "본문에서 다 담지 못한, 캐릭터를 앱에 넣기까지의 과정을 정리했어요." }
+  };
+  ev("wanju", [
+    { why: "계획할 때 마감 기한을 가장 중요하게 봤어요 (42%)", so: "마감이 급한 일을 홈 맨 위 카드 하나로 보여줘요" },
+    { why: "10명 중 8명이 과업 2~3개를 동시에 하고 있었어요", so: "비어 있는 시간을 찾아 과업별로 나눠줘요" },
+    { why: "가장 어려운 단계는 ‘시작’이었어요 (40.5%)", so: "상세 페이지 없이 홈에서 바로 타이머를 시작해요" },
+    { why: "테스트에서 색만으로는 긴급함이 전달되지 않았어요", so: "캐릭터 표정과 D-day로 상태를 함께 알려줘요" }
+  ]);
+
+  P.onvia.story = {
+    sheet: { bg: "ps_onvia", bgv: "media/onvia_story.mp4", full: ["시나리오 영상 1:51", "media/onvia.mp4"], facts: [["내 역할", "기획, 리서치, UX/UI, AI 영상 100%"], ["설계 범위", "모바일 앱과 스마트글래스 컨셉"], ["결과", "시나리오 영상, 졸업전시 우수상"]] },
+    after: [{ nav: "Making Film", secs: ["AI Motion Workflow"] }],
+    more: { sub: "이동 판단 로직 · 데이터 구조 · 자동 기록 · 확장성", intro: "본문에서 다 담지 못한 이동 가능성 판단 로직, 데이터를 모으는 구조, 이동 후 기록 방식과 확장 가능성을 정리했어요." }
+  };
+  ev("onvia", [
+    { why: "같은 환경도 사용자마다 난이도가 달랐어요", so: "내 이동 조건에 맞는 장소부터 보여줘요" },
+    { why: "장소만이 아니라 가는 길 전체가 이어져야 했어요", so: "턱, 경사, 통로 폭까지 경로별로 비교해요" },
+    { why: "휠체어를 미는 동안 휴대폰을 꺼내 보기 어려웠어요", so: "필요한 안내만 시선 안에 띄워요" },
+    { why: "사람이 올리는 정보는 길 위 변화를 늦게 따라왔어요", so: "다가오는 위험을 바로 감지해 먼저 멈추게 해요" }
+  ]);
+})(window.PROJECTS);

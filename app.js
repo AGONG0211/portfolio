@@ -137,9 +137,7 @@ ${it.notes ? `<div class="wnotes">${it.notes.map(([t, d], i) => `<div><b><i>${i 
   return "";
 }
 const flowc = (steps, hl) => `<div class="flowc" data-r>${steps.map(([t, d], i) => `${i ? `<div class="ar">→</div>` : ""}<div class="${i === hl ? "hl" : ""}"><b>${esc(t)}</b><span>${esc(d)}</span></div>`).join("")}</div>`;
-function doc(p) {
-  const m = p.more;
-  const blk = b => { const [k, a, c, d] = b;
+const blk = b => { const [k, a, c, d] = b;
     if (k === "p") return `<p class="p">${em(a)}</p>`; if (k === "h3") return `<h5>${esc(a)}</h5>`;
     if (k === "flow") return flowc(a, c).replace(" data-r", "");
     if (k === "table") return `<div class="tbl"><table><thead><tr>${a.map(h => `<th>${esc(h)}</th>`).join("")}</tr></thead><tbody>${c.map(r => `<tr>${r.map(x => `<td>${esc(x)}</td>`).join("")}</tr>`).join("")}</tbody></table></div>`;
@@ -150,15 +148,38 @@ function doc(p) {
     if (k === "imgs") return `<div class="ims">${a.map(([x, y]) => `<figure>${im(x)}<figcaption>${esc(y)}</figcaption></figure>`).join("")}</div>`;
     if (k === "tree") return `<div class="tree">${a.map(([s, t, items]) => `<div><div class="h"><small>${esc(s)}</small><b>${esc(t)}</b></div>${items.map(x => `<div class="i">└ ${esc(x)}</div>`).join("")}</div>`).join("")}</div>`;
     return ""; };
+const secHTML = s => `<h4>${esc(s.t)}<span>${esc(s.sub)}</span></h4>${s.blocks.map(b => b[0] === "callout" ? `<div class="callout ${b[3] ? "t" : ""}"><span>${b[1]}</span><span>${esc(b[2])}</span></div>` : blk(b)).join("")}`;
+function doc(p) {
+  const used = ((p.story && p.story.after) || []).flatMap(x => x.secs || []);
+  const m = { ...p.more, ...((p.story && p.story.more) || {}), secs: p.more.secs.filter(s => !used.includes(s.t)) };
+  if (!m.secs.length) return "";
   return `<div class="more" id="ux"><button aria-expanded="false"><div><b>UX 더보기</b><span>${esc(m.sub)}</span></div><i>펼치기 +</i></button>
 <div class="mbody"><div><div class="doc"><div class="intro"><h3>${esc(p.title)} — UX 상세</h3><p>${esc(m.intro)}</p><div class="jump">${m.secs.map((s, i) => `<a href="#" data-j="ux-${i}">↳ ${esc(s.t)}</a>`).join("")}</div></div>
-${m.secs.map((s, i) => `<section id="ux-${i}"><h4>${esc(s.t)}<span>${esc(s.sub)}</span></h4>${s.blocks.map(b => b[0] === "callout" ? `<div class="callout ${b[3] ? "t" : ""}"><span>${b[1]}</span><span>${esc(b[2])}</span></div>` : blk(b)).join("")}</section>`).join("")}</div></div></div></div>`;
+${m.secs.map((s, i) => `<section id="ux-${i}">${secHTML(s)}</section>`).join("")}</div></div></div></div>`;
+}
+/* ---------- STORY (결과 한 장 · 근거 · 실제 작동 화면 · 전후 비교) ---------- */
+const autov = (src, poster, label) => `<video data-auto src="${src}" poster="${IMG(poster)}" muted loop playsinline preload="none" aria-label="${esc(label)}"></video>`;
+function sheet(p) {
+  const s = p.story.sheet;
+  return `<div class="sheet ${s.phone ? "hasphone" : ""}" data-r>${s.bgv ? autov(s.bgv, s.bg, p.title) : `<img class="bg" src="${IMG(s.bg)}" alt="${esc(p.title)} 결과 화면">`}
+${s.phone ? `<button class="phonev" data-video="${s.phone.src}" aria-label="${esc(s.phone.label)} 크게 보기">${autov(s.phone.src, s.phone.poster, s.phone.label)}</button>` : ""}
+${s.full ? `<button class="btn play" data-video="${s.full[1]}">▶ ${esc(s.full[0])}</button>` : ""}</div>
+<div class="facts" data-r>${s.facts.map(([k, v]) => `<div><small>${esc(k)}</small><b>${esc(v)}</b></div>`).join("")}</div>`;
+}
+const evidence = e => e ? `<div class="ev" data-r><dl><div><dt>근거</dt><dd>${esc(e.why)}</dd></div><div class="so"><dt>그래서</dt><dd>${esc(e.so)}</dd></div></dl>${e.st ? `<span class="st ${e.st === "직접 구현" ? "on" : ""}">${esc(e.st)}</span>` : ""}</div>` : "";
+const demo = d => d ? `<div class="demo" data-r><div class="dv">${d.v.map(([src, poster, l]) => `<figure><button data-video="${src}" aria-label="${esc(l)} 시연 크게 보기">${autov(src, poster, l)}</button><figcaption>${esc(l)}</figcaption></figure>`).join("")}</div><div class="dt"><small>실제로 작동하는 화면</small><b>${esc(d.t)}</b><p>${esc(d.d)}</p></div></div>` : "";
+const beforeAfter = x => `${head(x.lbl, x.h)}<div class="ba" data-r>${x.ba.map(([k, t, d], i) => `<figure class="${i ? "new" : ""}"><div>${im(k, t)}</div><figcaption><b>${esc(t)}</b><span>${esc(d)}</span></figcaption></figure>`).join("")}</div>`;
+const cwBlock = p => { const w = p.cw; return w ? `${head("CHARACTER", w.h, w.b)}<div class="cwimg" data-r><img src="${IMG(w.img)}" alt="${esc(w.alt)}" loading="lazy"></div>` : ""; };
+function bindAuto() {
+  const vs = $$("video[data-auto]"); if (!vs.length || matchMedia("(prefers-reduced-motion:reduce)").matches) return;
+  const o = new IntersectionObserver(es => es.forEach(e => { const v = e.target; e.isIntersecting ? v.play().catch(() => { }) : v.pause(); }), { threshold: .25 });
+  vs.forEach(v => o.observe(v));
 }
 function detail(id) {
   const p = P[id]; setVars(p);
   const S2 = [];
-  const ov = p.ov;
-  S2.push(["Overview", `${head("PROJECT OVERVIEW", ov.h, ov.b)}${cover(p)}`]);
+  const ov = p.ov, st = p.story; // story가 있는 프로젝트: 결과 한 장 → 문제 → 근거 → 판단 → 솔루션 → 과정 → 배운 점
+  S2.push(["Overview", `${head("PROJECT OVERVIEW", ov.h, (st && st.intro) || ov.b)}${st ? sheet(p) : cover(p)}`]);
   const bg = p.bg;
   let bgc = "";
   if (bg.stat) bgc = `<div class="wcard" data-r><div class="chead"><b>${esc(bg.stat.t)}</b><span>${esc(bg.stat.m)}</span></div><div class="sbar">${bg.stat.segs.map(([v]) => `<div data-w="${v}%">${v}%</div>`).join("")}</div><div class="lg">${bg.stat.segs.map(([v, l], i) => `<span><i style="background:${i ? "#D9DCE6" : "var(--acc)"}"></i>${esc(l)}</span>`).join("")}</div></div>`;
@@ -171,9 +192,10 @@ function detail(id) {
     if (r.sum) h += `<div class="sum" data-r>${em(r.sum)}</div>`;
     S2.push([r.label === "INSIGHT" ? "Insight" : "Research", head(r.label || "USER RESEARCH", r.h, r.b) + `<div class="stk s20">${h}</div>`]); }
   if (p.dir) S2.push([p.dir.label ? p.dir.label.toLowerCase().replace(/\b\w/g, c => c.toUpperCase()) : "Design Direction", `${head(p.dir.label || "DESIGN DIRECTION", p.dir.h, p.dir.b)}<div class="kcards" data-r style="--n:${p.dir.cards.length}">${p.dir.cards.map(([a, b, c]) => `<div><small>${esc(a)}</small><b>${esc(b)}</b><p>${esc(c)}</p></div>`).join("")}</div>`]);
-  S2.push([p.sol.label === "APPLICATIONS" ? "Applications" : "Solution", (p.sol.noHead ? "" : head(p.sol.label || "SOLUTION", p.sol.h, p.sol.b)) + p.sol.items.map((it, i) => `<div class="solh" data-r ${it.cat ? `data-cat="${it.cat}"` : ""}><small>${String(i + 1).padStart(2, "0")}. ${esc(it.kw)}</small><h3>${em(it.t)}</h3><p>${esc(it.d)}</p></div>${solution(it)}`).join("")]);
-  if (p.cw) { const w = p.cw; S2.push(["Character & World", `${head("CHARACTER & WORLD", w.h, w.b)}<div class="kcards" data-r style="--n:${w.cards.length}">${w.cards.map(([a, b, c]) => `<div><small>${esc(a)}</small><b>${esc(b)}</b><p>${esc(c)}</p></div>`).join("")}</div><div class="cwimg" data-r><img src="${IMG(w.img)}" alt="${esc(w.alt)}" loading="lazy" onerror="this.parentNode.remove()"></div>`]); }
-  if (p.fin) { const f = p.fin; let v;
+  S2.push([p.sol.label === "APPLICATIONS" ? "Applications" : "Solution", (p.sol.noHead ? "" : head(p.sol.label || "SOLUTION", p.sol.h, p.sol.b)) + p.sol.items.map((it, i) => `<div class="solh" data-r ${it.cat ? `data-cat="${it.cat}"` : ""}><small>${String(i + 1).padStart(2, "0")}. ${esc(it.kw)}</small><h3>${em(it.t)}</h3><p>${esc(it.d)}</p></div>${evidence(it.ev)}${demo(it.demo)}${solution(it)}${st && st.cwAfter === i ? cwBlock(p) : ""}`).join("")]);
+  if (p.cw && !st) { const w = p.cw; S2.push(["Character & World", `${head("CHARACTER & WORLD", w.h, w.b)}<div class="kcards" data-r style="--n:${w.cards.length}">${w.cards.map(([a, b, c]) => `<div><small>${esc(a)}</small><b>${esc(b)}</b><p>${esc(c)}</p></div>`).join("")}</div><div class="cwimg" data-r><img src="${IMG(w.img)}" alt="${esc(w.alt)}" loading="lazy" onerror="this.parentNode.remove()"></div>`]); }
+  if (st) (st.after || []).forEach(x => S2.push([x.nav, x.ba ? beforeAfter(x) : x.secs.map(k => { const s = p.more.secs.find(y => y.t === k); return s ? `<div class="doc inbody" data-r>${secHTML(s)}</div>` : ""; }).join("")]));
+  if (p.fin && !st) { const f = p.fin; let v;
     if (f.keys) v = `<div class="final phones" data-r style="background:linear-gradient(135deg,${f.bg[0]},${f.bg[1]})">${f.keys.map(k => im(k)).join("")}</div>`;
     else if (f.posters) v = `<div class="final posters" data-r>${f.posters.map(k => im(k)).join("")}</div>`;
     else v = `<div class="final ${f.tall && !AR(f.img) ? "tall" : ""}" data-r>${imc(f.img)}</div>`;
@@ -186,7 +208,7 @@ function detail(id) {
 <footer class="dfoot"><div class="wrap"><span>© 2026 Yang Seyeon</span><button data-top>Top ↑</button></div></footer>`;
   const more = $("#ux");
   if (more) $("button", more).onclick = () => toggleMore();
-  bindToc();
+  bindToc(); bindAuto();
 }
 /* 노션식 목차 — 오른쪽에 짧은 선, 마우스를 올리면 제목 목록이 펼쳐짐 */
 function toc() { return `<nav class="ntoc" aria-label="목차"><div class="bars"></div><div class="list"></div></nav>`; }

@@ -580,3 +580,57 @@ img[src*="m_o_pl6"],img[src*="m_o_pl4"],img[src*="m_o_chless"],img[src*="m_o_ch6
 
 /* 피그마와 맞춤: Awards 제목은 Pretendard */
 .stitle.pt{font-family:"Pretendard Web","Pretendard Variable",Pretendard,sans-serif}
+
+/* ---------- STORY 상세: 결과 한 장 · 근거 → 그래서 · 실제 작동 화면 · 전후 비교 ---------- */
+.sheet{position:relative;border-radius:28px;overflow:hidden;background:var(--panel)}
+.sheet>.bg,.sheet>video{width:100%;height:auto;display:block}
+.sheet>video{aspect-ratio:1280/600;object-fit:cover}
+.sheet .play{position:absolute;left:24px;bottom:24px;background:#fff;color:var(--ink)}
+.sheet .phonev{position:absolute;right:4%;top:50%;translate:0 -50%;width:29%;border-radius:clamp(16px,2.2vw,28px);overflow:hidden;border:4px solid #fff;background:#120B33;box-shadow:0 30px 60px -24px rgba(0,0,0,.6)}
+.sheet .phonev video{width:100%;aspect-ratio:720/1360;object-fit:cover}
+.facts{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px;margin-top:-14px}
+.facts div{background:#fff;border-radius:18px;padding:20px 22px;display:grid;gap:6px;align-content:start}
+.facts small{font-size:13px;font-weight:700;color:var(--acct)}
+.facts b{font-size:17px;line-height:1.5;letter-spacing:-.015em}
+.ev{display:flex;align-items:center;justify-content:space-between;gap:20px;background:var(--tint);border-radius:16px;padding:18px 22px}
+.ev dl{margin:0;display:grid;gap:6px}
+.ev dl div{display:grid;grid-template-columns:54px minmax(0,1fr);gap:12px;font-size:16px;line-height:1.55;letter-spacing:-.01em}
+.ev dt{font-weight:500;color:var(--sub)}.ev dd{margin:0;color:var(--body2)}
+.ev .so :is(dt,dd){font-weight:700;color:var(--acct)}
+.ev .st{flex:none;border:1px solid #B9B9C4;background:#fff;color:var(--body);border-radius:999px;padding:7px 14px;font-size:13px;font-weight:700}
+.ev .st.on{background:var(--acct);border-color:var(--acct);color:#fff}
+.demo{display:flex;align-items:center;gap:32px;background:#120B33;color:#fff;border-radius:28px;padding:32px}
+.demo .dv{display:flex;gap:20px;flex:none}
+.demo figure{margin:0;display:grid;gap:12px;width:220px}
+.demo figure button{border-radius:22px;overflow:hidden;background:#1B1450}
+.demo video{width:100%;aspect-ratio:720/1360;object-fit:cover}
+.demo figcaption{text-align:center;font-size:14px;font-weight:700}
+.demo .dt{display:grid;gap:12px}
+.demo .dt small{font-size:14px;font-weight:700;color:#B9A9FF}
+.demo .dt b{font-size:24px;line-height:1.4;letter-spacing:-.025em}
+.demo .dt p{font-size:16px;line-height:1.7;color:#D2CBEF}
+.doc.inbody{background:#fff;border:0;border-radius:28px;padding:clamp(24px,5vw,50px);gap:22px}
+.doc.inbody :is(.flowc)>*{opacity:1;transform:none}
+.ba{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:20px}
+.ba figure{margin:0;display:grid;gap:14px;align-content:start}
+.ba figure>div{height:500px;overflow:hidden;border-radius:24px;background:#E9E9EE;display:flex;justify-content:center;align-items:flex-start;padding-top:36px}
+.ba .new>div{background:var(--tint)}
+.ba img{width:min(250px,78%);height:auto;cursor:zoom-in}
+.ba figure:not(.new) img{border-radius:24px}
+.ba figcaption{display:grid;gap:4px}
+.ba b{font-size:20px;color:var(--body)}.ba .new b{color:var(--acct)}
+.ba span{font-size:16px;line-height:1.6;color:var(--body2)}
+@media (max-width:1240px){.demo figure{width:180px}}
+@media (max-width:1100px){.demo{flex-direction:column;align-items:flex-start}}
+@media (max-width:640px){
+ .sheet{border-radius:22px}
+ .sheet.hasphone>.bg{aspect-ratio:4/5;object-fit:cover;object-position:0 0}
+ .sheet.hasphone{background:#120B33}
+ .sheet .phonev{position:static;translate:none;display:block;width:min(64%,250px);margin:24px auto 84px}
+ .sheet .play{left:50%;translate:-50% 0;bottom:20px;white-space:nowrap}
+ .sheet:not(.hasphone) .play{left:16px;translate:none;bottom:16px;padding:9px 14px;font-size:13px}
+ .facts{grid-template-columns:minmax(0,1fr)}
+ .ev{flex-direction:column;align-items:flex-start;gap:12px}
+ .demo{padding:22px;border-radius:22px;align-items:center}.demo .dv{gap:12px;width:100%;justify-content:center}.demo figure{width:min(48%,200px)}
+ .ba figure>div{height:300px;padding-top:22px}.ba{gap:12px}.ba span{font-size:14px}
+}
