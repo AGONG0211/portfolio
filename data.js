@@ -24,10 +24,10 @@ P.orbit = {
   label: "UX/UI · CHARACTER · AI · 졸업전시",
   one: "일상에 남은 관심의 흔적으로, 내가 무엇에 왜 끌리는지 근거와 함께 보여주는 AI 자기이해 서비스",
   tags: ["UX/UI", "Character", "AI"],
-  card: { kicker: "01 — PERSONAL · 졸업전시", desc: "관심은 행성으로, 지금의 나는 캐릭터 '오르비'로 시각화되어 시간에 따라 함께 변화합니다. 웹 MVP로 직접 체험할 수 있어요.", chips: ["기획·디자인·바이브코딩 100%", "Web MVP", "AI 비주얼"], thumb: "o_pl6_fix", loop: "media/orbit_loop.mp4", phones: ["o_pl6_fix", "o_ch5", "o_tl1"] },
+  card: { kicker: "01 — PERSONAL · 졸업전시", desc: "관심은 행성으로, 지금의 나는 캐릭터 '오르비'로 시각화되어 시간에 따라 함께 변화합니다. 웹 MVP로 직접 체험할 수 있어요.", chips: ["기획·디자인·바이브코딩 100%", "Web MVP", "AI 비주얼"], thumb: "o_pl6_fix", loop: "media/orbit_loop.mp4?v=2", phones: ["o_pl6_fix", "o_ch5", "o_tl1"] },
   meta: [["대상", "관심은 많지만, 그 이유를 설명하기 어려운 20~30대"], ["플랫폼", "Web MVP (모바일 웹) · 졸업전시 체험용"], ["역할", "기획 · 리서치 · UX/UI · 디자인 시스템 · 바이브코딩"], ["기여도", "100% (개인)"], ["기간", "2026.03 — 2026.11"], ["도구", "Figma · Codex · 생성형 AI"]],
   cta: { t: "웹 MVP 체험하기 ↗", href: "https://orbit.didtpdus211.chatgpt.site/" },
-  video: "media/orbit.mp4",
+  video: "media/orbit.mp4?v=2",
   ov: { h: "내가 무엇에, *왜* 끌리는지\n근거와 함께 알려주는 서비스", b: "일상에 쌓인 관심의 흔적을 AI로 분석해, 관심의 패턴과 그 이유를 근거와 함께 보여줘요.\nAI는 단정하지 않고, 사용자가 대화로 확인하고 고칠 수 있는 '가설'을 제안해요.",
     cover: { kind: "phones", keys: ["o_pl6_fix", "o_ch5", "o_tl1"], bg: ["#28206a", "#0f0a29"] },
     steps: [["사진 올리기", "관심이 담긴 사진 10장 이상 (비전: 앱 데이터 연동)"], ["AI 관심 분석", "반복되는 패턴과 판단의 근거를 찾아요"], ["행성 · 오르비", "관심은 행성, 지금의 나는 오르비"], ["대화 · 확장 · 기록", "확인하고, 넓히고, 돌아봐요"]], hl: 2,
@@ -140,11 +140,11 @@ P.onvia = {
   title: "ONVIA", sortKey: "2026.11", period: "2026.03 — 2026.11",
   cats: ["uxui", "ai"], acc: "#EE6A00", acc2: "#FFC999", tint: "#FFF2E5", accl: "#FFE2C7",
   label: "UX/UI · AI MOTION · 졸업전시", one: "휠체어 사용자의 이동 조건과 실시간 도로 상황을 함께 판단해, 지금 나에게 맞는 외출과 경로를 제안하는 서비스", tags: ["UX/UI", "AI"],
-  card: { desc: "휠체어 사용자의 이동 조건과 도로 상황을 함께 판단하는 모바일 + 스마트글래스 서비스", chips: ["졸업전시", "Personal", "UX/UI", "AI 영상"], thumb: "onvia_g108", loop: "media/onvia_loop.mp4" },
+  card: { desc: "휠체어 사용자의 이동 조건과 도로 상황을 함께 판단하는 모바일 + 스마트글래스 서비스", chips: ["졸업전시", "Personal", "UX/UI", "AI 영상"], thumb: "onvia_g108", loop: "media/onvia_loop.mp4?v=2" },
   meta: [["대상", "익숙한 반경 밖으로 나가기 어려운 휠체어 사용자"], ["플랫폼", "모바일 앱 + 스마트글래스 (콘셉트) · 졸업전시"], ["역할", "기획 · 리서치 · UX/UI · HUD 콘셉트 · 시나리오 영상"], ["기여도", "기획 · 디자인 100% (개인)"], ["기간", "2026.03 — 2026.11"], ["도구", "Figma · Higgsfield · GPT"]],
-  cta: { t: "시나리오 영상 보기 ▶", video: true }, video: "media/onvia.mp4",
+  cta: { t: "시나리오 영상 보기 ▶", video: true }, video: "media/onvia.mp4?v=2",
   ov: { h: "갈 수 있는 길이 아니라,\n*내가 이동할 수 있는 길*", b: "기존 지도에서 확인하기 어려운 경사·단차·노면·엘리베이터·공사 같은 이동 조건을 모으고,\n스마트폰과 스마트글래스로 이동 중의 변화까지 감지해 다음 행동을 안내해요.",
-    cover: { kind: "video", src: "media/onvia_loop.mp4", poster: "onvia_g108" }, steps: [["이동 프로필", "휠체어 유형 · 이동 기준 · 동행"], ["오늘의 컨디션", "오늘 갈 수 있는 범위"], ["경로 비교", "이동 조건까지 함께"], ["글래스 안내", "이동 중 위험 감지 · 우회"]], hl: 3, legend: [["Mobile", "출발 전 계획"], ["Glass", "이동 중 판단"]], legendTitle: "기기" },
+    cover: { kind: "video", src: "media/onvia_loop.mp4?v=2", poster: "onvia_g108" }, steps: [["이동 프로필", "휠체어 유형 · 이동 기준 · 동행"], ["오늘의 컨디션", "오늘 갈 수 있는 범위"], ["경로 비교", "이동 조건까지 함께"], ["글래스 안내", "이동 중 위험 감지 · 우회"]], hl: 3, legend: [["Mobile", "출발 전 계획"], ["Glass", "이동 중 판단"]], legendTitle: "기기" },
   bg: { h: "접근 가능한 장소가,\n곧 *이동 가능한 길*은 아니다", b: "휠체어 사용자에게는 '접근 가능한 장소를 찾는 것'과 '그곳까지 안전하게 이동하는 것'이 서로 다른 문제였어요. 그래서 일상적인 이동은 대부분 집 주변의 익숙한 곳에 머물렀어요.",
     nums: [["2km", "자주 방문하는 시설과 집 사이의 평균 거리", "휠체어 이용 장애인 통행 설문 · GPS 분석"], ["4+", "이동 전에 확인해야 할 조건", "경사 · 단차 · 노면 · 엘리베이터"], ["2 hands", "이동 중 두 손은 휠체어에", "휴대폰을 꺼내 보기 어려움"]], numsT: "익숙한 반경 밖으로 나가기 어렵다",
     boxes: [["장소 ≠ 경로", "목적지가 접근 가능해도, 가는 길이 이동 가능한지는 알 수 없어요."], ["환경 변수가 크다", "경사·단차·혼잡·공사처럼 길 위의 조건이 계속 바뀌어요."], ["사람마다 조건이 다르다", "같은 길도 휠체어 유형과 컨디션에 따라 난이도가 달라요."], ["그래서, 'ONVIA'", "지금의 내 조건으로 이 외출이 가능한지 판단하고, 이동 중에도 함께 판단해요."]] },
@@ -569,7 +569,7 @@ delete P.groo.sol.items[1].flip;
   const ev = (id, list) => list.forEach((e, i) => { if (e) P[id].sol.items[i].ev = e; });
   P.orbit.story = {
     intro: "사진에 쌓인 관심의 흔적을 AI로 분석해, 관심의 패턴과 그 이유를 근거와 함께 보여줘요.\n결과를 대화로 확인하고 고치는 흐름까지 설계했고, 아래 세 기능은 직접 구현했어요.",
-    sheet: { bg: "sheet_orbit", phone: { src: "media/orbit_demo.mp4", poster: "ps_demo", label: "ORBIT 시연 영상" }, full: ["소개 영상 2:07", "media/orbit.mp4"],
+    sheet: { bg: "sheet_orbit", phone: { src: "media/orbit_demo.mp4", poster: "ps_demo", label: "ORBIT 시연 영상" }, full: ["소개 영상 2:07", "media/orbit.mp4?v=2"],
       facts: [["내 역할", "기획, UX/UI, 캐릭터, 웹 구현 100%"], ["직접 구현한 기능", "캐릭터 생성, 관심 행성, 관심 추천"], ["결과", "졸업전시에서 관람객 체험, 우수상"]] },
     cwAfter: 0,
     after: [{ nav: "How It Works & UT", secs: ["AI Logic", "Usability Test"] }, { nav: "Build", secs: ["AI Workflow"] }],
@@ -600,7 +600,7 @@ delete P.groo.sol.items[1].flip;
   ]);
 
   P.onvia.story = {
-    sheet: { bg: "ps_onvia", bgv: "media/onvia_story.mp4", full: ["시나리오 영상 1:51", "media/onvia.mp4"], facts: [["내 역할", "기획, 리서치, UX/UI, AI 영상 100%"], ["설계 범위", "모바일 앱과 스마트글래스 컨셉"], ["결과", "시나리오 영상, 졸업전시 우수상"]] },
+    sheet: { bg: "ps_onvia2", bgv: "media/onvia_story.mp4?v=2", full: ["시나리오 영상 1:51", "media/onvia.mp4?v=2"], facts: [["내 역할", "기획, 리서치, UX/UI, AI 영상 100%"], ["설계 범위", "모바일 앱과 스마트글래스 컨셉"], ["결과", "시나리오 영상, 졸업전시 우수상"]] },
     after: [{ nav: "Making Film", secs: ["AI Motion Workflow"] }],
     more: { sub: "이동 판단 로직 · 데이터 구조 · 자동 기록 · 확장성", intro: "본문에서 다 담지 못한 이동 가능성 판단 로직, 데이터를 모으는 구조, 이동 후 기록 방식과 확장 가능성을 정리했어요." }
   };
