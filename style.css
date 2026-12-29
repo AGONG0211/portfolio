@@ -6,13 +6,10 @@ COLOUR and TYPE: 흰 바탕 + 잉크 #111114, 프로젝트별 키컬러가 상�
 LAYOUT: 피그마 '코코네 웹 포트폴리오 (레이아웃)' 1440 기준 — 좌우 100 패딩, 콘텐츠 1240.
 */
 /* Pretendard: 설치된 글꼴을 먼저 쓰고, fonts/ 폴더에 woff2가 있으면 그걸 씀 */
-/* 런드리고딕 (LaundryGothic) — 피그마의 큰 제목용 서체 · fonts/에 포함 */
-@font-face{font-family:"LaundryGothic";font-weight:400;font-display:swap;src:url("fonts/TTLaundryGothicR.woff2") format("woff2")}
-@font-face{font-family:"LaundryGothic";font-weight:700;font-display:swap;src:url("fonts/TTLaundryGothicB.woff2") format("woff2")}
-@font-face{font-family:"Pretendard Web";font-weight:100 900;font-display:swap;src:local("Pretendard Variable"),local("Pretendard"),url("fonts/PretendardVariable.woff2") format("woff2-variations")}
+@font-face{font-family:"Pretendard Web";font-weight:100 900;font-display:swap;src:local("Pretendard Variable"),url("fonts/PretendardVariable.woff2") format("woff2-variations")}
 :root{color-scheme:light;--bg:#F5F5F8;--paper:#fff;--ink:#111114;--ink2:#16161D;--sub:#6B6B76;--sub2:#7A7A86;--body:#44444E;--body2:#3A3A44;--line:#E6E6EC;--line2:#E4E5EC;--panel:#EEF0F6;--note:#F7F7F5;
  --acc:#5B45F0;--acct:#5B45F0;--acc2:#C9C1FA;--tint:#EEEBFF;--accl:#E6E2FF;--onacc:#fff;--brand:#6A4CFF;--ease:cubic-bezier(.22,1,.36,1);
- --pad:clamp(20px,6.95vw,100px);--display:"LaundryGothic","Pretendard Web",Pretendard,sans-serif}
+ --pad:clamp(20px,6.95vw,100px);--display:"Pretendard Web","Pretendard Variable",Pretendard,sans-serif}
 *{box-sizing:border-box;min-width:0}
 html{scroll-behavior:smooth;scroll-padding-top:76px}
 body{margin:0;word-break:keep-all;overflow-wrap:break-word;background:var(--paper);color:var(--ink);font:16px/1.6 "Pretendard Web","Pretendard Variable",Pretendard,-apple-system,BlinkMacSystemFont,system-ui,"Apple SD Gothic Neo","Noto Sans KR",sans-serif;overflow-x:clip;-webkit-font-smoothing:antialiased;font-feature-settings:"ss06"}
